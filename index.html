@@ -4,36 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ledger Entry</title>
-  
-  <!-- Preconnect to Google and CDN for faster network handshakes -->
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
 <div class="container mt-4 mb-5" style="max-width: 600px;">
-  
-  <div class="card shadow-sm mb-4">
-    <div class="card-header bg-primary text-white">
-      <h5 class="mb-0">New Transaction</h5>
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Daily Ledger</h5>
     </div>
     <div class="card-body">
       <form id="ledgerForm">
-        
-        <div class="mb-3">
-          <label class="form-label">Amount (₹)</label>
-          <!-- Autofocus jumps directly here on load -->
-          <input type="number" step="0.01" class="form-control" id="amount" required autofocus>
+
+        <!-- Big Income / Expense toggle -->
+        <div class="btn-group w-100 mb-3">
+          <input type="radio" class="btn-check" name="type" id="typeExpense" value="Expense" checked>
+          <label class="btn btn-outline-danger btn-lg" for="typeExpense">− Expense</label>
+
+          <input type="radio" class="btn-check" name="type" id="typeIncome" value="Income">
+          <label class="btn btn-outline-success btn-lg" for="typeIncome">+ Income</label>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Type</label>
-          <select class="form-select" id="type" required>
-            <option value="Expense">Expense</option>
-            <option value="Income">Income</option>
-            <option value="Transfer">Transfer</option>
+          <label class="form-label">Amount (₹)</label>
+          <input type="number" step="0.01" min="0" class="form-control form-control-lg" id="amount" required autofocus inputmode="decimal">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="category" required>
+            <option value="Food">Food</option>
+            <option value="Fuel">Fuel</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+            <option value="Salary">Salary</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
           </select>
         </div>
 
@@ -47,55 +57,60 @@
           </select>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit Entry</button>
+        <div class="mb-3">
+          <label class="form-label">Note (optional)</label>
+          <input type="text" class="form-control" id="note" placeholder="e.g. lunch with client">
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-lg w-100" id="submitBtn">Save Entry</button>
         <div id="statusMessage" class="mt-3 text-center"></div>
       </form>
     </div>
   </div>
-
 </div>
 
 <script>
-  // YOUR APPS SCRIPT WEB APP URL
-  const scriptURL = 'https://script.google.com/macros/s/AKfycby7cIqhwxnq_JvhESHF4WmeuO1hsLAc-DUQm80TXb7D52xPNHPhVbsGtQJRFXImuF2E/exec'; 
+  const scriptURL = 'https://script.google.com/macros/s/AKfycby7cIqhwxnq_JvhESHF4WmeuO1hsLAc-DUQm80TXb7D52xPNHPhVbsGtQJRFXImuF2E/exec';
 
-  document.getElementById('ledgerForm').addEventListener('submit', (e) => {
+  const form = document.getElementById('ledgerForm');
+  const amountInput = document.getElementById('amount');
+  const status = document.getElementById('statusMessage');
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const status = document.getElementById('statusMessage');
-    const amountInput = document.getElementById('amount');
-    
-    // Compile the payload without the date
-    let payload = {
-      type: document.getElementById('type').value,
+
+    const payload = {
+      type: document.querySelector('input[name="type"]:checked').value,
       amount: amountInput.value,
-      mode: document.getElementById('mode').value
+      category: document.getElementById('category').value,
+      mode: document.getElementById('mode').value,
+      note: document.getElementById('note').value
     };
 
-    // 1. Instant User Feedback
-    status.innerHTML = `<span class="text-primary fw-bold">Syncing in background...</span>`;
-    
-    // Reset form and refocus amount instantly for the next entry
-    document.getElementById('ledgerForm').reset();
+    status.innerHTML = `<span class="text-primary fw-bold">Saving...</span>`;
+
+    // Clear the amount and note, keep the same type/category/mode for quick repeat entries
+    amountInput.value = '';
+    document.getElementById('note').value = '';
     amountInput.focus();
-    
-    // 2. Fire-and-forget
+
     fetch(scriptURL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
-      redirect: "follow" 
+      redirect: 'follow'
     })
     .then(response => response.json())
     .then(result => {
-      if (result.status === "success") {
-        status.innerHTML = `<span class="text-success fw-bold">Entry recorded successfully!</span>`;
-        setTimeout(() => status.innerHTML = "", 3000); 
+      if (result.status === 'success') {
+        status.innerHTML = `<span class="text-success fw-bold">Saved!</span>`;
+        setTimeout(() => status.innerHTML = '', 2000);
       } else {
         status.innerHTML = `<span class="text-danger fw-bold">Error: ${result.message}</span>`;
       }
     })
-    .catch(error => {
-      status.innerHTML = `<span class="text-danger fw-bold">Network error. Please check your connection.</span>`;
+    .catch(() => {
+      status.innerHTML = `<span class="text-danger fw-bold">Network error. Check your connection.</span>`;
     });
   });
 </script>
