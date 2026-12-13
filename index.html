@@ -22,7 +22,7 @@
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Header bar, like the app's top section */
+    /* Header bar */
     .ledger-header {
       background: linear-gradient(135deg, #1976d2, var(--blue-dark));
       color: #fff;
@@ -264,6 +264,15 @@
   const submitBtn = document.getElementById('submitBtn');
   const status = document.getElementById('statusMessage');
 
+  // Restore the last Income/Expense choice the user made
+  try {
+    const savedType = localStorage.getItem('ledgerType');
+    if (savedType) {
+      const radio = form.querySelector(`input[name="type"][value="${savedType}"]`);
+      if (radio) radio.checked = true;
+    }
+  } catch (e) { /* storage not available, use default */ }
+
   // Keep a visible option selected in each group
   function ensureSelected(name) {
     const checked = form.querySelector(`input[name="${name}"]:checked`);
@@ -286,7 +295,14 @@
     ensureSelected('mode');
   }
 
-  document.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', applyType));
+  // When the type changes, update the options and remember the choice
+  document.querySelectorAll('input[name="type"]').forEach(r => {
+    r.addEventListener('change', () => {
+      applyType();
+      try { localStorage.setItem('ledgerType', r.value); } catch (e) { }
+    });
+  });
+
   applyType();
 
   toggleNote.addEventListener('click', (e) => {
