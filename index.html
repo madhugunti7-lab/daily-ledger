@@ -46,54 +46,69 @@
                  placeholder="0" required autofocus inputmode="decimal">
         </div>
 
-        <!-- Category -->
+        <!-- Category (data-kind: expense, income, or both) -->
         <div class="mb-4">
           <label class="form-label text-muted small mb-2">Category</label>
-          <div class="chip-group" id="categoryChips">
-            <input type="radio" class="btn-check" name="category" id="cat-Food" value="Food" checked>
-            <label class="btn btn-outline-secondary" for="cat-Food">🍽 Food</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Fuel" value="Fuel">
-            <label class="btn btn-outline-secondary" for="cat-Fuel">⛽ Fuel</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Transport" value="Transport">
-            <label class="btn btn-outline-secondary" for="cat-Transport">🚕 Transport</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Bills" value="Bills">
-            <label class="btn btn-outline-secondary" for="cat-Bills">🧾 Bills</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Shopping" value="Shopping">
-            <label class="btn btn-outline-secondary" for="cat-Shopping">🛍 Shopping</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Health" value="Health">
-            <label class="btn btn-outline-secondary" for="cat-Health">💊 Health</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Salary" value="Salary">
-            <label class="btn btn-outline-secondary" for="cat-Salary">💰 Salary</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Business" value="Business">
-            <label class="btn btn-outline-secondary" for="cat-Business">💼 Business</label>
-
-            <input type="radio" class="btn-check" name="category" id="cat-Other" value="Other">
-            <label class="btn btn-outline-secondary" for="cat-Other">📌 Other</label>
+          <div class="chip-group">
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Food" value="Food" checked>
+              <label class="btn btn-outline-secondary" for="cat-Food">🍽 Food</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Fuel" value="Fuel">
+              <label class="btn btn-outline-secondary" for="cat-Fuel">⛽ Fuel</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Transport" value="Transport">
+              <label class="btn btn-outline-secondary" for="cat-Transport">🚕 Transport</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Bills" value="Bills">
+              <label class="btn btn-outline-secondary" for="cat-Bills">🧾 Bills</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Shopping" value="Shopping">
+              <label class="btn btn-outline-secondary" for="cat-Shopping">🛍 Shopping</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Health" value="Health">
+              <label class="btn btn-outline-secondary" for="cat-Health">💊 Health</label>
+            </div>
+            <div class="chip-wrap" data-kind="income">
+              <input type="radio" class="btn-check" name="category" id="cat-Salary" value="Salary">
+              <label class="btn btn-outline-secondary" for="cat-Salary">💰 Salary</label>
+            </div>
+            <div class="chip-wrap" data-kind="income">
+              <input type="radio" class="btn-check" name="category" id="cat-Business" value="Business">
+              <label class="btn btn-outline-secondary" for="cat-Business">💼 Business</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="category" id="cat-Other" value="Other">
+              <label class="btn btn-outline-secondary" for="cat-Other">📌 Other</label>
+            </div>
           </div>
         </div>
 
-        <!-- Payment Mode -->
+        <!-- Payment Mode (data-kind: expense, income, or both) -->
         <div class="mb-4">
           <label class="form-label text-muted small mb-2">Payment Mode</label>
           <div class="chip-group">
-            <input type="radio" class="btn-check" name="mode" id="mode-UPI" value="UPI" checked>
-            <label class="btn btn-outline-secondary" for="mode-UPI">UPI</label>
-
-            <input type="radio" class="btn-check" name="mode" id="mode-Credit" value="Credit Card">
-            <label class="btn btn-outline-secondary" for="mode-Credit">Credit Card</label>
-
-            <input type="radio" class="btn-check" name="mode" id="mode-Bank" value="Bank Transfer">
-            <label class="btn btn-outline-secondary" for="mode-Bank">Bank Transfer</label>
-
-            <input type="radio" class="btn-check" name="mode" id="mode-Cash" value="Cash">
-            <label class="btn btn-outline-secondary" for="mode-Cash">Cash</label>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="mode" id="mode-UPI" value="UPI" checked>
+              <label class="btn btn-outline-secondary" for="mode-UPI">UPI</label>
+            </div>
+            <div class="chip-wrap" data-kind="expense">
+              <input type="radio" class="btn-check" name="mode" id="mode-Credit" value="Credit Card">
+              <label class="btn btn-outline-secondary" for="mode-Credit">Credit Card</label>
+            </div>
+            <div class="chip-wrap" data-kind="both">
+              <input type="radio" class="btn-check" name="mode" id="mode-Bank" value="Bank Transfer">
+              <label class="btn btn-outline-secondary" for="mode-Bank">Bank Transfer</label>
+            </div>
+            <div class="chip-wrap" data-kind="both">
+              <input type="radio" class="btn-check" name="mode" id="mode-Cash" value="Cash">
+              <label class="btn btn-outline-secondary" for="mode-Cash">Cash</label>
+            </div>
           </div>
         </div>
 
@@ -126,6 +141,30 @@
   const toggleNote = document.getElementById('toggleNote');
   const submitBtn = document.getElementById('submitBtn');
   const status = document.getElementById('statusMessage');
+
+  // Show only the category and payment options that fit the chosen type
+  function ensureSelected(name) {
+    const checked = form.querySelector(`input[name="${name}"]:checked`);
+    if (checked && !checked.closest('.chip-wrap').classList.contains('d-none')) return;
+    const first = form.querySelector(`.chip-wrap:not(.d-none) input[name="${name}"]`);
+    if (first) first.checked = true;
+  }
+
+  function applyType() {
+    const type = form.querySelector('input[name="type"]:checked').value.toLowerCase();
+    document.querySelectorAll('.chip-wrap').forEach(wrap => {
+      const kind = wrap.dataset.kind;
+      const show = kind === 'both' || kind === type;
+      wrap.classList.toggle('d-none', !show);
+      const input = wrap.querySelector('input');
+      if (!show) input.checked = false;
+    });
+    ensureSelected('category');
+    ensureSelected('mode');
+  }
+
+  document.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', applyType));
+  applyType();
 
   toggleNote.addEventListener('click', (e) => {
     e.preventDefault();
